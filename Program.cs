@@ -1,16 +1,47 @@
-﻿namespace AbstractClassTutorial 
+﻿namespace AbstractClassTutorial
+{
     internal class Program
-{
-    static void Main(string[] arg)
     {
+        private static void Main(string[] arg)
+        {
+            Animal dog = new Dog();
+            Animal cat = new Cat();
 
+            dog.MakeSound(); // Output: Woof!
+            cat.MakeSound(); // Output: Meow!
+        }
     }
-}
 
-public abstract class Animal
-{
-    public string? Name { get; set; }
- 
-    public abstract void MakeSound();
-}
+    public interface IAnimal
+    {
+        string? Name { get; set; }
+
+        void MakeSound();
+    }
+
+    public abstract class Animal : IAnimal
+    {
+        public string? Name { get; set; }
+
+        public virtual void MakeSound()
+        {
+            Console.WriteLine("Some generic animal sound");
+        }
+    }
+
+    public class Dog : Animal
+    {
+        public override void MakeSound()
+        {
+            Console.WriteLine("Woof!");
+        }
+    }
+
+    public class Cat : Animal
+    {
+        public override void MakeSound()
+        {
+            Console.WriteLine("Meow!");
+        }
+    }
 }
